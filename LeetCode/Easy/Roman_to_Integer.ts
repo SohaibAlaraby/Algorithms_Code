@@ -11,15 +11,9 @@ function romanToInt(s: string): number {
 
     let num = 0;
     for(let i = 0 ; i < s.length ; i++){
-        if( i < s.length-1 
-            && (
-            (s[i]==='I' && (s[i+1]==='V' || s[i+1]==='X'))
-            || (s[i]==='X' && (s[i+1]==='L' || s[i+1]==='C'))
-            || (s[i]==='C' && (s[i+1]==='D' || s[i+1]==='M'))
-            )
+        if( i < s.length-1 && (symbols.get(s[i]) < symbols.get(s[i+1])) 
         ){
-            num+=symbols.get(s[i+1])-symbols.get(s[i]);
-            i++;
+            num-=symbols.get(s[i]);
         } else {
             num+=symbols.get(s[i]);
         }

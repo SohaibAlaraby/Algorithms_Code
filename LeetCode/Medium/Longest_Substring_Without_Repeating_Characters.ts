@@ -19,5 +19,6 @@ function lengthOfLongestSubstring(s:string): number {
     }
     return maxLength;
 }
-let s = "abcade";
-console.log(lengthOfLongestSubstring(s));
+
+let ss:string = "abcade";
+console.log(lengthOfLongestSubstring(ss));
